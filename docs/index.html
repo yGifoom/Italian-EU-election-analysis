@@ -16,32 +16,38 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="header-nav">
-          <a class="back-link" href="https://github.com/yGifoom/Italian-EU-election-analysis">← Repository &amp; notebooks</a>
-          <span class="eyebrow">Italian European Elections · 26 May 2019 · All 7,915 Municipalities</span>
+          <a class="back-link" href="https://github.com/yGifoom/Italian-EU-election-analysis" data-i18n="navBack">← Repository &amp; notebooks</a>
+          <span class="eyebrow" data-i18n="headerEyebrow">Italian European Elections · 26 May 2019 · All 7,915 Municipalities</span>
         </div>
-        <div class="cb-badge" title="Categorical palette uses Okabe–Ito hues; continuous scales use perceptually uniform Blue–Gold / Viridis ramps with no red-green contrasts.">
-          <span class="cb-dots" aria-hidden="true">
-            <span style="background:#009e73"></span>
-            <span style="background:#d55e00"></span>
-            <span style="background:#e6b800"></span>
-            <span style="background:#56b4e9"></span>
-            <span style="background:#005a9c"></span>
-            <span style="background:#aa3377"></span>
-          </span>
-          Color-blind safe palette
+        <div class="header-right-controls">
+          <div class="lang-switch" id="lang-switch" role="group" aria-label="Language / Lingua">
+            <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button class="lang-btn" type="button" data-lang="it" aria-pressed="false">IT</button>
+          </div>
+          <div class="cb-badge" id="cb-badge" data-i18n-title="cbTitle" title="Categorical palette uses Okabe–Ito hues; continuous scales use perceptually uniform Blue–Gold / Viridis ramps with no red-green contrasts.">
+            <span class="cb-dots" aria-hidden="true">
+              <span style="background:#009e73"></span>
+              <span style="background:#d55e00"></span>
+              <span style="background:#e6b800"></span>
+              <span style="background:#56b4e9"></span>
+              <span style="background:#005a9c"></span>
+              <span style="background:#aa3377"></span>
+            </span>
+            <span data-i18n="cbBadge">Color-blind safe palette</span>
+          </div>
         </div>
       </div>
 
       <div class="hero-row">
         <div class="hero-title-group">
-          <h1>Candidate Strategies &amp; Representation</h1>
-          <p>Click any region on the map of Italy to zoom into every municipality, or toggle study layers to explore party votes, local-born representation, seat waivers in Parliament, and towny candidates.</p>
+          <h1 data-i18n="heroTitle">Candidate Strategies &amp; Representation</h1>
+          <p data-i18n="heroSubtitle">Click any region on the map of Italy to zoom into every municipality, or toggle study layers to explore party votes, local-born representation, seat waivers in Parliament, and towny candidates.</p>
         </div>
         <div class="headline-stats" id="headline-stats" aria-label="Study key metrics">
-          <div class="stat-pill"><span class="val">27.65M</span><span class="lbl">Voters (7,915 comuni)</span></div>
-          <div class="stat-pill"><span class="val">13.03M</span><span class="lbl">Candidate preferences</span></div>
-          <div class="stat-pill"><span class="val">65 → 76</span><span class="lbl">Elected people → MEPs</span></div>
-          <div class="stat-pill"><span class="val">6 / 20</span><span class="lbl">Regions with 0 native MEPs</span></div>
+          <div class="stat-pill"><span class="val" data-i18n="statVotersVal">27.65M</span><span class="lbl" data-i18n="statVotersLbl">Voters (7,915 comuni)</span></div>
+          <div class="stat-pill"><span class="val" data-i18n="statPrefsVal">13.03M</span><span class="lbl" data-i18n="statPrefsLbl">Candidate preferences</span></div>
+          <div class="stat-pill"><span class="val">65 → 76</span><span class="lbl" data-i18n="statMepsLbl">Elected people → MEPs</span></div>
+          <div class="stat-pill"><span class="val">6 / 20</span><span class="lbl" data-i18n="statZeroLbl">Regions with 0 native MEPs</span></div>
         </div>
       </div>
     </div>
@@ -53,19 +59,19 @@
       <div class="view-bar">
         <div class="view-pills" id="view-pills" role="tablist" aria-label="Map visualization views">
           <button class="view-pill active" data-view="party" role="tab" aria-selected="true">
-            <span class="pill-num">1</span> Party Vote
+            <span class="pill-num">1</span> <span data-i18n="viewParty">Party Vote</span>
           </button>
           <button class="view-pill" data-view="local" role="tab" aria-selected="false">
-            <span class="pill-num">2</span> Born Local?
+            <span class="pill-num">2</span> <span data-i18n="viewLocal">Born Local?</span>
           </button>
           <button class="view-pill" data-view="parliament" role="tab" aria-selected="false">
-            <span class="pill-num">3</span> Elected → Parliament
+            <span class="pill-num">3</span> <span data-i18n="viewParliament">Elected → Parliament</span>
           </button>
           <button class="view-pill" data-view="towny" role="tab" aria-selected="false">
-            <span class="pill-num">4</span> Towny Candidates
+            <span class="pill-num">4</span> <span data-i18n="viewTowny">Towny Candidates</span>
           </button>
           <button class="view-pill" data-view="engagement" role="tab" aria-selected="false">
-            <span class="pill-num">5</span> Preferences &amp; Turnout
+            <span class="pill-num">5</span> <span data-i18n="viewEngagement">Preferences &amp; Turnout</span>
           </button>
         </div>
 
@@ -74,7 +80,7 @@
             <circle cx="9" cy="9" r="6"></circle>
             <path d="M13.8 13.8L18 18" stroke-linecap="round"></path>
           </svg>
-          <input id="global-search" class="search-input" type="search" autocomplete="off" placeholder="Search comune, region, or MEP…" aria-label="Search municipality, region, or MEP">
+          <input id="global-search" class="search-input" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search comune, region, or MEP…" aria-label="Search municipality, region, or MEP">
           <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">×</button>
           <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
         </div>
@@ -83,11 +89,11 @@
       <div class="subcontrols-bar" id="subcontrols-bar">
         <div class="sub-group" id="submode-slot"></div>
         <div class="sub-group" id="granularity-slot">
-          <span class="sub-label">National layer</span>
+          <span class="sub-label" data-i18n="nationalLayer">National layer</span>
           <div class="seg-control" id="granularity-control">
-            <button class="seg-btn active" data-gran="regions">Regions (20)</button>
-            <button class="seg-btn" data-gran="provinces">Provinces (107)</button>
-            <button class="seg-btn" data-gran="colleges">Colleges (5)</button>
+            <button class="seg-btn active" data-gran="regions" data-i18n="granRegions">Regions (20)</button>
+            <button class="seg-btn" data-gran="provinces" data-i18n="granProvinces">Provinces (107)</button>
+            <button class="seg-btn" data-gran="colleges" data-i18n="granColleges">Colleges (5)</button>
           </div>
         </div>
       </div>
@@ -100,12 +106,12 @@
               <span class="crumb-current">Italy</span>
             </nav>
             <div class="map-actions">
-              <button id="btn-college-lines" class="map-btn" type="button" title="Toggle the 5 EU electoral college borders">College borders</button>
-              <button id="btn-back-italy" class="map-btn primary" type="button" hidden>← Back to Italy</button>
+              <button id="btn-college-lines" class="map-btn" type="button" data-i18n="collegeBorders" data-i18n-title="collegeBordersTitle" title="Toggle the 5 EU electoral college borders">College borders</button>
+              <button id="btn-back-italy" class="map-btn primary" type="button" data-i18n="backToItaly" hidden>← Back to Italy</button>
             </div>
           </div>
 
-          <div class="map-loader" id="map-loader" role="status">Loading municipalities…</div>
+          <div class="map-loader" id="map-loader" role="status" data-i18n="loadingMunis">Loading municipalities…</div>
 
           <div class="map-svg-container">
             <svg id="italy-svg" viewBox="0 0 800 960" role="img" aria-label="Interactive map of Italy showing 2019 European election results">
@@ -125,16 +131,16 @@
 
           <div class="map-footer-dock">
             <div class="map-legend" id="map-legend" aria-live="polite"></div>
-            <div class="map-hint" id="map-hint">Click any region to zoom into its municipalities</div>
+            <div class="map-hint" id="map-hint" data-i18n="hintRegions">Click any region to zoom into its municipalities</div>
           </div>
         </div>
 
         <!-- Right: Live Synchronized Inspector -->
         <aside class="inspector-pane" id="inspector-pane" aria-live="polite">
           <div class="insp-header">
-            <div class="insp-eyebrow">Loading dataset…</div>
+            <div class="insp-eyebrow" data-i18n="loadingDataset">Loading dataset…</div>
             <h2 class="insp-title">Italy</h2>
-            <p class="insp-subtitle">Preparing 2019 European election study data…</p>
+            <p class="insp-subtitle" data-i18n="preparingData">Preparing 2019 European election study data…</p>
           </div>
         </aside>
       </div>
@@ -144,16 +150,16 @@
     <section class="study-section" aria-labelledby="study-deck-heading">
       <div class="section-header">
         <div>
-          <h2 id="study-deck-heading">Explore Every Finding from the Study</h2>
-          <p>Interactive charts reproducing all four research questions from the presentation—click MEPs, switch years, and compare party strategies.</p>
+          <h2 id="study-deck-heading" data-i18n="studyDeckTitle">Explore Every Finding from the Study</h2>
+          <p data-i18n="studyDeckSubtitle">Interactive charts reproducing all four research questions from the presentation—click MEPs, switch years, and compare party strategies.</p>
         </div>
       </div>
 
       <div class="chapter-tabs" id="chapter-tabs" role="tablist">
-        <button class="chapter-tab active" data-chapter="leaders" role="tab" aria-selected="true">I. Leaders &amp; Seat Waivers</button>
-        <button class="chapter-tab" data-chapter="towny" role="tab" aria-selected="false">II. Towny Candidates &amp; Local Impact</button>
-        <button class="chapter-tab" data-chapter="representation" role="tab" aria-selected="false">III. Trends &amp; College Representation</button>
-        <button class="chapter-tab" data-chapter="why" role="tab" aria-selected="false">IV. Polarization, Search &amp; Conclusions</button>
+        <button class="chapter-tab active" data-chapter="leaders" role="tab" aria-selected="true" data-i18n="tabLeaders">I. Leaders &amp; Seat Waivers</button>
+        <button class="chapter-tab" data-chapter="towny" role="tab" aria-selected="false" data-i18n="tabTowny">II. Towny Candidates &amp; Local Impact</button>
+        <button class="chapter-tab" data-chapter="representation" role="tab" aria-selected="false" data-i18n="tabRep">III. Trends &amp; College Representation</button>
+        <button class="chapter-tab" data-chapter="why" role="tab" aria-selected="false" data-i18n="tabWhy">IV. Polarization, Search &amp; Conclusions</button>
       </div>
 
       <!-- Chapter I -->
@@ -162,12 +168,12 @@
           <article class="viz-card full-span">
             <div class="viz-card-head">
               <div>
-                <h3>Before vs. After Seat Waivers: Who Actually Entered Parliament?</h3>
-                <p class="card-desc">Tile area is proportional to candidate preferences. Toggle between the <strong>65 people initially elected</strong> (7.50M preferences) and the <strong>76 MEPs who actually took seats</strong> (5.26M preferences) after Salvini (2.36M) and Meloni (490k) waived all 5 colleges. Click any candidate to locate their birthplace on the map.</p>
+                <h3 data-i18n="ch1TmTitle">Before vs. After Seat Waivers: Who Actually Entered Parliament?</h3>
+                <p class="card-desc" data-i18n-html="ch1TmDesc">Tile area is proportional to candidate preferences. Toggle between the <strong>65 people initially elected</strong> (7.50M preferences) and the <strong>76 MEPs who actually took seats</strong> (5.26M preferences) after Salvini (2.36M) and Meloni (490k) waived all 5 colleges. Click any candidate to locate their birthplace on the map.</p>
               </div>
               <div class="seg-control" id="treemap-mode">
-                <button class="seg-btn active" data-tm="elected">Initially Elected (65 people · 7.50M prefs)</button>
-                <button class="seg-btn" data-tm="seated">Actually Seated in Parliament (76 MEPs · 5.26M prefs)</button>
+                <button class="seg-btn active" data-tm="elected" data-i18n="tmBtnElected">Initially Elected (65 people · 7.50M prefs)</button>
+                <button class="seg-btn" data-tm="seated" data-i18n="tmBtnSeated">Actually Seated in Parliament (76 MEPs · 5.26M prefs)</button>
               </div>
             </div>
             <div id="treemap-container" class="treemap-wrap"></div>
@@ -177,8 +183,8 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>List Votes vs. Preferences &amp; Leader Concentration</h3>
-                <p class="card-desc">Comparison of total list votes, total candidate preferences, and the single #1 candidate's share across the 5 main parties (Slide 9).</p>
+                <h3 data-i18n="ch1StackTitle">List Votes vs. Preferences &amp; Leader Concentration</h3>
+                <p class="card-desc" data-i18n="ch1StackDesc">Comparison of total list votes, total candidate preferences, and the single #1 candidate's share across the 5 main parties (Slide 9).</p>
               </div>
             </div>
             <div class="chart-box" id="chart-party-stack"></div>
@@ -187,8 +193,8 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Preference Inequality: Median vs. 50% Cumulative Threshold</h3>
-                <p class="card-desc">Candidates normalized against each party's top vote-getter (Slide 12). In Lega and SVP, a single leader alone crosses the 50% cumulative threshold (1.0).</p>
+                <h3 data-i18n="ch1IneqTitle">Preference Inequality: Median vs. 50% Cumulative Threshold</h3>
+                <p class="card-desc" data-i18n="ch1IneqDesc">Candidates normalized against each party's top vote-getter (Slide 12). In Lega and SVP, a single leader alone crosses the 50% cumulative threshold (1.0).</p>
               </div>
             </div>
             <div class="chart-box" id="chart-inequality"></div>
@@ -202,13 +208,13 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Seats Contributed by Non-Elected Candidates</h3>
-                <p class="card-desc">Estimated seats per electoral college attributable to preferences cast for non-elected candidates (Slides 19–20). Values stay well below 1 seat in nearly every cell, showing towny candidates rarely sway seat totals.</p>
+                <h3 data-i18n="ch2SeatsTitle">Seats Contributed by Non-Elected Candidates</h3>
+                <p class="card-desc" data-i18n="ch2SeatsDesc">Estimated seats per electoral college attributable to preferences cast for non-elected candidates (Slides 19–20). Values stay well below 1 seat in nearly every cell, showing towny candidates rarely sway seat totals.</p>
               </div>
               <div class="seg-control" id="seats-matrix-mode">
-                <button class="seg-btn active" data-sm="exclMepUpper">Excl. MEPs</button>
-                <button class="seg-btn" data-sm="rawUpper">All Non-Elected</button>
-                <button class="seg-btn" data-sm="exclMepLower">Lower Bound (÷3)</button>
+                <button class="seg-btn active" data-sm="exclMepUpper" data-i18n="smExclMeps">Excl. MEPs</button>
+                <button class="seg-btn" data-sm="rawUpper" data-i18n="smAllNonElected">All Non-Elected</button>
+                <button class="seg-btn" data-sm="exclMepLower" data-i18n="smLowerBound">Lower Bound (÷3)</button>
               </div>
             </div>
             <div id="seats-matrix-wrap"></div>
@@ -217,11 +223,11 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Local Domination: Elected Candidates × 107 Provinces</h3>
-                <p class="card-desc">Share of a province's total preferences won by individual candidates (Slides 15–17). Notice Salvini's nationwide band vs. sharp local spikes like Dorfmann (Bolzano), Ciocca (Pavia), and De Meo (Latina).</p>
+                <h3 data-i18n="ch2DomTitle">Local Domination: Elected Candidates × 107 Provinces</h3>
+                <p class="card-desc" data-i18n="ch2DomDesc">Share of a province's total preferences won by individual candidates (Slides 15–17). Notice Salvini's nationwide band vs. sharp local spikes like Dorfmann (Bolzano), Ciocca (Pavia), and De Meo (Latina).</p>
               </div>
               <div class="seg-control" id="dom-college-filter">
-                <button class="seg-btn active" data-dc="ALL">All 5 Colleges</button>
+                <button class="seg-btn active" data-dc="ALL" data-i18n="all5Colleges">All 5 Colleges</button>
                 <button class="seg-btn" data-dc="1">I</button>
                 <button class="seg-btn" data-dc="2">II</button>
                 <button class="seg-btn" data-dc="3">III</button>
@@ -240,16 +246,16 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>20 Years of Italian European Elections (1999–2019)</h3>
-                <p class="card-desc">Total list votes and candidate preferences have declined since 2004, while preferences going to native-college candidates spiked in 2014 (81%) before dropping back in 2019 (68%).</p>
+                <h3 data-i18n="ch3TsTitle">20 Years of Italian European Elections (1999–2019)</h3>
+                <p class="card-desc" data-i18n="ch3TsDesc">Total list votes and candidate preferences have declined since 2004, while preferences going to native-college candidates spiked in 2014 (81%) before dropping back in 2019 (68%).</p>
               </div>
               <div class="seg-control" id="ts-college-filter">
-                <button class="seg-btn active" data-tc="ALL">Italy</button>
-                <button class="seg-btn" data-tc="1">NW</button>
-                <button class="seg-btn" data-tc="2">NE</button>
-                <button class="seg-btn" data-tc="3">Ctr</button>
-                <button class="seg-btn" data-tc="4">Sth</button>
-                <button class="seg-btn" data-tc="5">Isl</button>
+                <button class="seg-btn active" data-tc="ALL" data-i18n="tsItaly">Italy</button>
+                <button class="seg-btn" data-tc="1" data-i18n="colShort1">NW</button>
+                <button class="seg-btn" data-tc="2" data-i18n="colShort2">NE</button>
+                <button class="seg-btn" data-tc="3" data-i18n="colShort3">Ctr</button>
+                <button class="seg-btn" data-tc="4" data-i18n="colShort4">Sth</button>
+                <button class="seg-btn" data-tc="5" data-i18n="colShort5">Isl</button>
               </div>
             </div>
             <div class="chart-box" id="chart-timeseries"></div>
@@ -258,13 +264,13 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Native Representation by Party &amp; College</h3>
-                <p class="card-desc">Compare the share of <strong>preferences going to native-born candidates</strong> (Slide 26) vs. the share of <strong>party candidates native to the college</strong> (Slide 27) across 2019 and 2014.</p>
+                <h3 data-i18n="ch3NatTitle">Native Representation by Party &amp; College</h3>
+                <p class="card-desc" data-i18n-html="ch3NatDesc">Compare the share of <strong>preferences going to native-born candidates</strong> (Slide 26) vs. the share of <strong>party candidates native to the college</strong> (Slide 27) across 2019 and 2014.</p>
               </div>
               <div class="sub-group">
                 <div class="seg-control" id="native-metric-mode">
-                  <button class="seg-btn active" data-nm="pref">Preferences</button>
-                  <button class="seg-btn" data-nm="cand">Candidates</button>
+                  <button class="seg-btn active" data-nm="pref" data-i18n="nmPrefs">Preferences</button>
+                  <button class="seg-btn" data-nm="cand" data-i18n="nmCands">Candidates</button>
                 </div>
                 <div class="seg-control" id="native-year-mode">
                   <button class="seg-btn active" data-ny="2019">2019</button>
@@ -283,11 +289,11 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Margin Between Top 2 Parties vs. Municipality Size</h3>
-                <p class="card-desc">Reproduces Slide 7 across the 5 colleges: northern municipalities show large Lega leads across town sizes, while southern &amp; island races are tighter and more fragmented.</p>
+                <h3 data-i18n="ch4ScatTitle">Margin Between Top 2 Parties vs. Municipality Size</h3>
+                <p class="card-desc" data-i18n="ch4ScatDesc">Reproduces Slide 7 across the 5 colleges: northern municipalities show large Lega leads across town sizes, while southern &amp; island races are tighter and more fragmented.</p>
               </div>
               <div class="seg-control" id="scatter-college-filter">
-                <button class="seg-btn active" data-sc="ALL">All</button>
+                <button class="seg-btn active" data-sc="ALL" data-i18n="allShort">All</button>
                 <button class="seg-btn" data-sc="1">I</button>
                 <button class="seg-btn" data-sc="2">II</button>
                 <button class="seg-btn" data-sc="3">III</button>
@@ -301,8 +307,8 @@
           <article class="viz-card">
             <div class="viz-card-head">
               <div>
-                <h3>Search Interest: Party Programs vs. Leader Personas</h3>
-                <p class="card-desc">Google Trends search interest around election day, May 17–31, 2019 (digitized from Slide 33). Solid lines track party programs; dashed lines track leader searches (notice Meloni exceeding FdI's program).</p>
+                <h3 data-i18n="ch4GtTitle">Search Interest: Party Programs vs. Leader Personas</h3>
+                <p class="card-desc" data-i18n="ch4GtDesc">Google Trends search interest around election day, May 17–31, 2019 (digitized from Slide 33). Solid lines track party programs; dashed lines track leader searches (notice Meloni exceeding FdI's program).</p>
               </div>
             </div>
             <div class="chart-box" id="chart-gtrends"></div>
@@ -311,24 +317,24 @@
 
         <div class="conclusions-grid" aria-label="Study conclusions">
           <div class="conclusion-card">
-            <div class="conclusion-num">Conclusion I · Party Leaders</div>
-            <h4>Leaders lift minor candidates into Parliament</h4>
-            <p>By concentrating huge shares of preferences (Salvini 58.6% of Lega; Meloni 40.5% of FdI) and then waiving seats, national leaders secure European Parliament seats for lower-vote candidates—especially in right-wing lists.</p>
+            <div class="conclusion-num" data-i18n="conc1Num">Conclusion I · Party Leaders</div>
+            <h4 data-i18n="conc1Title">Leaders lift minor candidates into Parliament</h4>
+            <p data-i18n="conc1Body">By concentrating huge shares of preferences (Salvini 58.6% of Lega; Meloni 40.5% of FdI) and then waiving seats, national leaders secure European Parliament seats for lower-vote candidates—especially in right-wing lists.</p>
           </div>
           <div class="conclusion-card">
-            <div class="conclusion-num">Conclusion II · Towny Candidates</div>
-            <h4>Local filler candidates rarely swing seat counts</h4>
-            <p>Even where non-elected preferences are highest (Sardinia 66.1% non-elected / 81.8% non-MEP; Valle d'Aosta 67.3%), votes split across many candidates and seldom contribute a full seat per college.</p>
+            <div class="conclusion-num" data-i18n="conc2Num">Conclusion II · Towny Candidates</div>
+            <h4 data-i18n="conc2Title">Local filler candidates rarely swing seat counts</h4>
+            <p data-i18n="conc2Body">Even where non-elected preferences are highest (Sardinia 66.1% non-elected / 81.8% non-MEP; Valle d'Aosta 67.3%), votes split across many candidates and seldom contribute a full seat per college.</p>
           </div>
           <div class="conclusion-card">
-            <div class="conclusion-num">Conclusion III · Representation</div>
-            <h4>Regional representation erodes—especially in the South</h4>
-            <p>Multi-college candidacies let parties win votes without fielding locally elected MEPs: 76 seated MEPs entered Parliament backed by 5.26M preferences out of 27.65M voters, and 6 of 20 regions had zero native-born MEPs.</p>
+            <div class="conclusion-num" data-i18n="conc3Num">Conclusion III · Representation</div>
+            <h4 data-i18n="conc3Title">Regional representation erodes—especially in the South</h4>
+            <p data-i18n="conc3Body">Multi-college candidacies let parties win votes without fielding locally elected MEPs: 76 seated MEPs entered Parliament backed by 5.26M preferences out of 27.65M voters, and 6 of 20 regions had zero native-born MEPs.</p>
           </div>
           <div class="conclusion-card">
-            <div class="conclusion-num">Conclusion IV · Why It Happens</div>
-            <h4>Voter attention gravitates toward party personas</h4>
-            <p>Pre-election search data indicates that for leader-centric parties, voters frequently look up the leader directly rather than the party program—creating an incentive to place secretaries at the top of every college ballot.</p>
+            <div class="conclusion-num" data-i18n="conc4Num">Conclusion IV · Why It Happens</div>
+            <h4 data-i18n="conc4Title">Voter attention gravitates toward party personas</h4>
+            <p data-i18n="conc4Body">Pre-election search data indicates that for leader-centric parties, voters frequently look up the leader directly rather than the party program—creating an incentive to place secretaries at the top of every college ballot.</p>
           </div>
         </div>
       </div>
@@ -336,11 +342,11 @@
   </main>
 
   <footer class="site-footer">
-    <div>
+    <div data-i18n-html="footerAuthors">
       <strong>Study authors:</strong> Lorenzo Marinelli, Alessandro Romania &amp; Giovanni Santantonio ·
       <a href="https://github.com/yGifoom/Italian-EU-election-analysis">Source code &amp; notebooks on GitHub</a>
     </div>
-    <div>
+    <div data-i18n-html="footerSources">
       <strong>Primary datasets:</strong> Italian Ministry of the Interior (<a href="https://elezionistorico.interno.gov.it/">Eligendo Open Data</a>, European Elections 26 May 2019, 7,915 municipalities &amp; 1999–2019 historical series) and ISTAT (<a href="https://www.istat.it/">Limiti01012019_g</a> administrative boundaries, harmonized for early-2019 municipal mergers).
     </div>
   </footer>
