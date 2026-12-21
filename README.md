@@ -1,5 +1,11 @@
 # Italian-EU-election-analysis
-An analysis of the impact that towny candidates had on the 2019 european elections in Italy, and some other fun stuff!
+An analysis of the impact that party-leader candidacies and towny candidates had on the 2019 European elections in Italy, and how they shaped voter representation.
+
+### 🗺️ [Launch the Interactive Italy Map Explorer →](https://ygifoom.github.io/Italian-EU-election-analysis/)
+
+[![Interactive Italy map explorer for the 2019 European elections study](docs/preview.png)](https://ygifoom.github.io/Italian-EU-election-analysis/)
+
+Explore every finding from the study interactively with a color-blind-safe palette: click any region to zoom into all 7,915 municipalities, toggle between **Party Vote**, **Born Local?**, **Elected → Parliament** (MEP birthplaces & seat-waiver retention), **Towny Candidates**, and **Preferences & Turnout**, plus interactive charts covering 1999–2019 historical trends, before/after seat-waiver treemaps, local domination heatmaps, and pre-election search trends.
 
 # The Question
 Do filler candidates influence the election on a national level?

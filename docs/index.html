@@ -1,169 +1,352 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Italy at the polls · 2019 European election</title>
-<style>
-:root{color-scheme:light;--ink:#172a2c;--muted:#4b6061;--stroke:#cedad8;--accent:#176854;--wash:#edf4ef;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f9faf7}main{max-width:1080px;margin:auto;padding:clamp(20px,5vw,56px)}a{color:var(--accent);text-underline-offset:.2em}header>a{font-size:.875rem;font-weight:650}h1{font-family:Georgia,serif;font-size:clamp(3rem,8vw,6.6rem);font-weight:500;line-height:1;letter-spacing:-.055em;margin:.2em 0}header p{max-width:55ch;margin:.65rem 0;color:var(--muted);font-size:1.04rem;line-height:1.55}.eyebrow{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.13em;font-weight:750;font-size:.75rem;margin-top:3rem}.panel{margin-top:2rem;padding:clamp(16px,4vw,36px);border:1px solid var(--stroke);border-radius:18px;background:white}.filters{display:flex;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--stroke);padding-bottom:1.15rem}.filters label{flex:1;min-width:min(100%,220px);font-size:.82rem;font-weight:700}select,input{font:inherit;display:block;width:100%;margin-top:.35rem;padding:.7rem;border:1px solid #879d95;border-radius:8px;color:var(--ink);background:white}h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.7rem,5vw,2.7rem);margin:.65em 0 .1em}.summary{color:var(--muted);margin:0 0 1.15rem;font-size:.9rem}.rows{display:grid;gap:12px;padding:0;list-style:none}li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(36px,1fr) 4.5rem;align-items:center;gap:10px;font-size:.87rem}.name{overflow-wrap:anywhere}.rail{height:9px;border-radius:10px;background:var(--wash);overflow:hidden}.bar{height:100%;background:#367f70;border-radius:10px}.rows li:first-child .bar{background:#176854}.share{text-align:right;font-variant-numeric:tabular-nums}details{margin-top:1.25rem;color:var(--muted);font-size:.9rem}summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse;margin-top:.7rem}th,td{text-align:left;padding:.45rem .25rem;border-bottom:1px solid var(--stroke)}th+th,td+td{text-align:right}footer{margin-top:1.5rem;color:var(--muted);font-size:.86rem;line-height:1.55}button{font:inherit;padding:.45rem .75rem;margin-top:.5rem;background:var(--wash);color:var(--ink);border:1px solid var(--stroke);border-radius:7px;cursor:pointer}button:disabled{cursor:wait}#townLabel[hidden],#townMessage[hidden]{display:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Italy at the 2019 European Polls · Interactive Study Explorer</title>
+  <meta name="description" content="Interactive map and research explorer of candidate strategies, towny candidates, and voter representation in the 2019 Italian European Parliament elections across all 20 regions and 7,915 municipalities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body><main>
-<header>
-<a href="https://github.com/yGifoom/Italian-EU-election-analysis">← Original team project</a>
-<span class="eyebrow">Italy · European Parliament · 26 May 2019</span>
-<h1>Italy at the polls</h1>
-<p>Explore how votes for party lists varied across Italy. Start with a region, then zoom in on a municipality.</p>
-</header>
-<section class="panel" aria-labelledby="heading">
-<div class="filters">
-<label>Region<select id="region"><option value="">All covered regions</option></select></label>
-<div>
-<button id="load">Find a municipality</button>
-<p id="townMessage" role="status" hidden></p>
-</div>
-<label id="townLabel" hidden>Municipality
-<input id="townQuery" type="search" placeholder="Search by name or province">
-<select id="town" aria-label="Choose a matching municipality"><option value="">All municipalities in view</option></select>
-</label>
-</div>
-<h2 id="heading"></h2>
-<p id="summary" class="summary" aria-live="polite"></p>
-<ol id="rows" class="rows" aria-label="Leading lists by vote share"></ol>
-<details><summary>All lists and vote counts</summary>
-<table><thead><tr><th scope="col">List</th><th scope="col">Votes</th><th scope="col">Share</th></tr></thead><tbody id="results"></tbody></table>
-</details>
-</section>
-<footer>Share is each list’s votes divided by all list votes in the selected area. The data are harmonized to 2021 municipal boundaries by <a href="https://electio-org.github.io/italia/elezioni/europee-2019/">Simone Ghezzi Colombo, Electio Italia (release 0.25.0)</a>, from the <a href="https://www.interno.gov.it/it/temi/elezioni-e-referendum/dato-storico-elezioni">Italian Ministry of the Interior’s Eligendo archive</a>. The figures cover municipalities in the dataset and describe list votes. Candidate preferences and seat allocation are outside this explorer’s scope.</footer>
-</main>
-<script id="regional-data" type="application/json">{"Piemonte":{"LEGA SALVINI PREMIER":813005,"PARTITO DEMOCRATICO":524078,"MOVIMENTO 5 STELLE":290141,"FORZA ITALIA":198721,"FRATELLI D'ITALIA":130986,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":72139,"POPOLARI PER L'ITALIA":5780,"EUROPA VERDE":50457,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":12423,"PARTITO COMUNISTA":20621,"PARTITO ANIMALISTA":17722,"CASAPOUND ITALIA - DESTRE UNITE":7881,"LA SINISTRA":32784,"PARTITO PIRATA":5668,"AUTONOMIE PER L'EUROPA":3142,"FORZA NUOVA":3289},"":{"LEGA SALVINI PREMIER":9153638,"PARTITO DEMOCRATICO":6050351,"MOVIMENTO 5 STELLE":4552527,"FORZA ITALIA":2344465,"FRATELLI D'ITALIA":1723232,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":822764,"POPOLARI PER L'ITALIA":79951,"EUROPA VERDE":609678,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":113875,"PARTITO COMUNISTA":234232,"PARTITO ANIMALISTA":159344,"CASAPOUND ITALIA - DESTRE UNITE":88724,"LA SINISTRA":465092,"PARTITO PIRATA":60308,"AUTONOMIE PER L'EUROPA":17629,"FORZA NUOVA":40782,"SVP":141353,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":5017},"Valle d'Aosta":{"LEGA SALVINI PREMIER":18525,"AUTONOMIE PER L'EUROPA":6904,"MOVIMENTO 5 STELLE":4830,"LA SINISTRA":1331,"PARTITO DEMOCRATICO":8084,"FORZA ITALIA":2684,"EUROPA VERDE":2322,"FRATELLI D'ITALIA":1618,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":1844,"PARTITO COMUNISTA":379,"PARTITO ANIMALISTA":391,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":154,"CASAPOUND ITALIA - DESTRE UNITE":336,"PARTITO PIRATA":219,"POPOLARI PER L'ITALIA":173,"FORZA NUOVA":50},"Liguria":{"LEGA SALVINI PREMIER":251696,"PARTITO DEMOCRATICO":185260,"MOVIMENTO 5 STELLE":122536,"FORZA ITALIA":57887,"FRATELLI D'ITALIA":42118,"EUROPA VERDE":18332,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":22649,"PARTITO COMUNISTA":8826,"FORZA NUOVA":867,"LA SINISTRA":16148,"PARTITO PIRATA":2090,"AUTONOMIE PER L'EUROPA":827,"PARTITO ANIMALISTA":5649,"CASAPOUND ITALIA - DESTRE UNITE":2395,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":2531,"POPOLARI PER L'ITALIA":3104},"Lombardia":{"LEGA SALVINI PREMIER":2106893,"PARTITO DEMOCRATICO":1120920,"FRATELLI D'ITALIA":268410,"MOVIMENTO 5 STELLE":453853,"FORZA ITALIA":430123,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":150190,"EUROPA VERDE":119663,"AUTONOMIE PER L'EUROPA":6756,"FORZA NUOVA":9108,"CASAPOUND ITALIA - DESTRE UNITE":14982,"PARTITO COMUNISTA":34311,"POPOLARI PER L'ITALIA":16799,"PARTITO ANIMALISTA":27398,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":20413,"LA SINISTRA":65182,"PARTITO PIRATA":11898},"Trentino-Alto Adige":{"SVP":129795,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":35044,"LEGA SALVINI PREMIER":137828,"EUROPA VERDE":31563,"MOVIMENTO 5 STELLE":31174,"PARTITO DEMOCRATICO":79333,"LA SINISTRA":5969,"CASAPOUND ITALIA - DESTRE UNITE":2003,"FORZA NUOVA":340,"PARTITO COMUNISTA":1744,"PARTITO ANIMALISTA":2454,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":1343,"FRATELLI D'ITALIA":16697,"FORZA ITALIA":17595,"POPOLARI PER L'ITALIA":1691,"PARTITO PIRATA":989,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":361},"Veneto":{"LEGA SALVINI PREMIER":1231523,"PARTITO DEMOCRATICO":468181,"FRATELLI D'ITALIA":167119,"MOVIMENTO 5 STELLE":219946,"FORZA ITALIA":149192,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":67235,"EUROPA VERDE":67753,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":13132,"LA SINISTRA":25926,"CASAPOUND ITALIA - DESTRE UNITE":7722,"PARTITO ANIMALISTA":13264,"POPOLARI PER L'ITALIA":4608,"FORZA NUOVA":5344,"PARTITO PIRATA":6526,"PARTITO COMUNISTA":12899,"SVP":7328,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":2197},"Friuli Venezia Giulia":{"LEGA SALVINI PREMIER":245636,"PARTITO DEMOCRATICO":128302,"MOVIMENTO 5 STELLE":55529,"LA SINISTRA":9428,"FRATELLI D'ITALIA":43898,"FORZA ITALIA":38593,"EUROPA VERDE":17177,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":17333,"SVP":2907,"PARTITO COMUNISTA":5199,"PARTITO ANIMALISTA":3682,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":2616,"PARTITO PIRATA":1780,"POPOLARI PER L'ITALIA":920,"FORZA NUOVA":926,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":557,"CASAPOUND ITALIA - DESTRE UNITE":2709},"Emilia-Romagna":{"LEGA SALVINI PREMIER":760630,"PARTITO DEMOCRATICO":703383,"FORZA ITALIA":132073,"MOVIMENTO 5 STELLE":290252,"FRATELLI D'ITALIA":104929,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":80176,"EUROPA VERDE":66015,"LA SINISTRA":42022,"PARTITO COMUNISTA":25305,"PARTITO PIRATA":5343,"PARTITO ANIMALISTA":15233,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":9701,"FORZA NUOVA":3456,"SVP":1319,"CASAPOUND ITALIA - DESTRE UNITE":5563,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":1899,"POPOLARI PER L'ITALIA":4502},"Marche":{"LEGA SALVINI PREMIER":290477,"PARTITO DEMOCRATICO":170353,"MOVIMENTO 5 STELLE":141009,"FRATELLI D'ITALIA":44578,"FORZA ITALIA":42310,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":21409,"PARTITO COMUNISTA":8253,"EUROPA VERDE":17199,"LA SINISTRA":12505,"PARTITO ANIMALISTA":4326,"POPOLARI PER L'ITALIA":2111,"CASAPOUND ITALIA - DESTRE UNITE":3656,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":3945,"PARTITO PIRATA":1878,"FORZA NUOVA":1011},"Toscana":{"LEGA SALVINI PREMIER":588727,"PARTITO DEMOCRATICO":622934,"MOVIMENTO 5 STELLE":237109,"FORZA ITALIA":108793,"FRATELLI D'ITALIA":92233,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":57069,"LA SINISTRA":48715,"PARTITO COMUNISTA":31425,"EUROPA VERDE":46835,"PARTITO ANIMALISTA":12923,"PARTITO PIRATA":5526,"CASAPOUND ITALIA - DESTRE UNITE":6942,"FORZA NUOVA":2182,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":5816,"POPOLARI PER L'ITALIA":3162},"Umbria":{"LEGA SALVINI PREMIER":171458,"PARTITO DEMOCRATICO":107687,"MOVIMENTO 5 STELLE":65718,"FORZA ITALIA":28828,"FRATELLI D'ITALIA":29551,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":12062,"EUROPA VERDE":7846,"LA SINISTRA":9427,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":2375,"PARTITO COMUNISTA":7001,"PARTITO ANIMALISTA":2419,"CASAPOUND ITALIA - DESTRE UNITE":2215,"POPOLARI PER L'ITALIA":959,"PARTITO PIRATA":975,"FORZA NUOVA":553},"Lazio":{"LEGA SALVINI PREMIER":793889,"PARTITO DEMOCRATICO":578253,"MOVIMENTO 5 STELLE":436102,"FRATELLI D'ITALIA":218875,"FORZA ITALIA":164749,"EUROPA VERDE":46434,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":74275,"PARTITO COMUNISTA":22446,"LA SINISTRA":51632,"CASAPOUND ITALIA - DESTRE UNITE":12511,"PARTITO ANIMALISTA":11509,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":7367,"PARTITO PIRATA":4546,"FORZA NUOVA":2965,"POPOLARI PER L'ITALIA":5533},"Campania":{"LEGA SALVINI PREMIER":419623,"MOVIMENTO 5 STELLE":739541,"FORZA ITALIA":298254,"PARTITO DEMOCRATICO":417396,"FRATELLI D'ITALIA":127211,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":55055,"EUROPA VERDE":32869,"PARTITO ANIMALISTA":13996,"LA SINISTRA":40300,"PARTITO COMUNISTA":14480,"FORZA NUOVA":2823,"CASAPOUND ITALIA - DESTRE UNITE":4329,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":7539,"POPOLARI PER L'ITALIA":7143,"PARTITO PIRATA":4045},"Abruzzo":{"FRATELLI D'ITALIA":40724,"PARTITO DEMOCRATICO":98665,"LEGA SALVINI PREMIER":205370,"MOVIMENTO 5 STELLE":130513,"FORZA ITALIA":54631,"PARTITO COMUNISTA":6512,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":13907,"EUROPA VERDE":9124,"CASAPOUND ITALIA - DESTRE UNITE":2657,"LA SINISTRA":10396,"PARTITO ANIMALISTA":3129,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":2739,"PARTITO PIRATA":966,"POPOLARI PER L'ITALIA":1249,"FORZA NUOVA":1061},"Molise":{"MOVIMENTO 5 STELLE":43330,"LEGA SALVINI PREMIER":36544,"FORZA ITALIA":23060,"PARTITO DEMOCRATICO":22058,"POPOLARI PER L'ITALIA":4504,"FRATELLI D'ITALIA":9534,"EUROPA VERDE":1724,"PARTITO COMUNISTA":1688,"PARTITO ANIMALISTA":861,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":2130,"PARTITO PIRATA":204,"LA SINISTRA":3189,"CASAPOUND ITALIA - DESTRE UNITE":544,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":910,"FORZA NUOVA":366},"Puglia":{"MOVIMENTO 5 STELLE":419827,"LEGA SALVINI PREMIER":406511,"PARTITO DEMOCRATICO":266020,"FRATELLI D'ITALIA":142140,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":79577,"FORZA ITALIA":177748,"PARTITO COMUNISTA":11210,"EUROPA VERDE":31760,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":5617,"PARTITO PIRATA":2587,"PARTITO ANIMALISTA":9369,"CASAPOUND ITALIA - DESTRE UNITE":4367,"LA SINISTRA":34855,"POPOLARI PER L'ITALIA":6814,"FORZA NUOVA":2217,"SVP":4,"PPA MOVIMENTO POLITICO PENSIERO AZIONE":3},"Basilicata":{"MOVIMENTO 5 STELLE":70297,"LEGA SALVINI PREMIER":55084,"FRATELLI D'ITALIA":19806,"PARTITO DEMOCRATICO":41158,"FORZA ITALIA":22287,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":7728,"EUROPA VERDE":5635,"PARTITO COMUNISTA":2630,"LA SINISTRA":6333,"PARTITO ANIMALISTA":1497,"POPOLARI PER L'ITALIA":1979,"CASAPOUND ITALIA - DESTRE UNITE":783,"FORZA NUOVA":312,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":830,"PARTITO PIRATA":392},"Calabria":{"PARTITO DEMOCRATICO":133136,"FRATELLI D'ITALIA":74835,"LEGA SALVINI PREMIER":164915,"MOVIMENTO 5 STELLE":194695,"FORZA ITALIA":97135,"LA SINISTRA":15736,"PARTITO COMUNISTA":7855,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":3577,"FORZA NUOVA":1528,"EUROPA VERDE":11088,"CASAPOUND ITALIA - DESTRE UNITE":1990,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":13557,"PARTITO ANIMALISTA":3881,"POPOLARI PER L'ITALIA":4264,"PARTITO PIRATA":1145},"Sicilia":{"MOVIMENTO 5 STELLE":479680,"LEGA SALVINI PREMIER":319708,"FORZA ITALIA":261245,"PARTITO DEMOCRATICO":255831,"FRATELLI D'ITALIA":117275,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":29108,"EUROPA VERDE":18019,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":8613,"LA SINISTRA":22500,"POPOLARI PER L'ITALIA":3838,"PARTITO ANIMALISTA":7620,"PARTITO COMUNISTA":7145,"PARTITO PIRATA":2371,"CASAPOUND ITALIA - DESTRE UNITE":3549,"FORZA NUOVA":2018},"Sardegna":{"PARTITO DEMOCRATICO":119319,"LEGA SALVINI PREMIER":135596,"MOVIMENTO 5 STELLE":126445,"FRATELLI D'ITALIA":30695,"FORZA ITALIA":38557,"EUROPA VERDE":7863,"LA SINISTRA":10714,"+EUROPA - ITALIA IN COMUNE - PDE ITALIA":10277,"CASAPOUND ITALIA - DESTRE UNITE":1590,"FORZA NUOVA":366,"PARTITO COMUNISTA":4303,"POPOLARI PER L'ITALIA":818,"PARTITO ANIMALISTA":2021,"POPOLO DELLA FAMIGLIA - ALTERNATIVA POPOLARE":2234,"PARTITO PIRATA":1160}}</script>
-<script>
-"use strict";
-const regions = JSON.parse(document.querySelector("#regional-data").textContent);
-const region = document.querySelector("#region");
-const town = document.querySelector("#town");
-const townQuery = document.querySelector("#townQuery");
-const load = document.querySelector("#load");
-const townLabel = document.querySelector("#townLabel");
-const townMessage = document.querySelector("#townMessage");
-const towns = new Map();
-const number = new Intl.NumberFormat("en");
-const percent = new Intl.NumberFormat("en", {style:"percent", maximumFractionDigits:2});
-const dataUrl = "https://electio-org.github.io/italia/data/derived/results_by_election/europee_2019.csv.gz";
+<body>
 
-for (const name of Object.keys(regions).filter(Boolean).sort((a,b) => a.localeCompare(b,"it"))) {
-  region.add(new Option(name,name));
-}
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-nav">
+          <a class="back-link" href="https://github.com/yGifoom/Italian-EU-election-analysis">← Repository &amp; notebooks</a>
+          <span class="eyebrow">Italian European Elections · 26 May 2019 · All 7,915 Municipalities</span>
+        </div>
+        <div class="cb-badge" title="Categorical palette uses Okabe–Ito hues; continuous scales use perceptually uniform Blue–Gold / Viridis ramps with no red-green contrasts.">
+          <span class="cb-dots" aria-hidden="true">
+            <span style="background:#009e73"></span>
+            <span style="background:#d55e00"></span>
+            <span style="background:#e6b800"></span>
+            <span style="background:#56b4e9"></span>
+            <span style="background:#005a9c"></span>
+            <span style="background:#aa3377"></span>
+          </span>
+          Color-blind safe palette
+        </div>
+      </div>
 
-function render() {
-  const municipal = towns.get(town.value);
-  const scope = municipal ? municipal.name + " (" + municipal.province + ")" : region.value || "All covered regions";
-  const voteCounts = municipal ? municipal.votes : regions[region.value];
-  const lists = Object.entries(voteCounts).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],"it"));
-  const total = lists.reduce((sum,[,count]) => sum+count,0);
-  document.querySelector("#heading").textContent = scope;
-  document.querySelector("#summary").textContent = number.format(total) + " list votes · " + lists.length + " lists";
-  const rows = document.querySelector("#rows");
-  const results = document.querySelector("#results");
-  rows.replaceChildren();
-  results.replaceChildren();
-  for (const [i,[name,count]] of lists.entries()) {
-    const share = percent.format(total ? count/total : 0);
-    const row = results.insertRow();
-    for (const text of [name,number.format(count),share]) row.insertCell().textContent = text;
-    if (i >= 8) continue;
-    const item = document.createElement("li");
-    const label = document.createElement("span");
-    label.className = "name";
-    label.textContent = name;
-    const rail = document.createElement("div");
-    rail.className = "rail";
-    rail.setAttribute("aria-hidden","true");
-    const bar = document.createElement("div");
-    bar.className = "bar";
-    bar.style.width = (total ? 100*count/total : 0) + "%";
-    rail.append(bar);
-    const value = document.createElement("span");
-    value.className = "share";
-    value.textContent = share;
-    item.append(label,rail,value);
-    rows.append(item);
-  }
-}
+      <div class="hero-row">
+        <div class="hero-title-group">
+          <h1>Candidate Strategies &amp; Representation</h1>
+          <p>Click any region on the map of Italy to zoom into every municipality, or toggle study layers to explore party votes, local-born representation, seat waivers in Parliament, and towny candidates.</p>
+        </div>
+        <div class="headline-stats" id="headline-stats" aria-label="Study key metrics">
+          <div class="stat-pill"><span class="val">27.65M</span><span class="lbl">Voters (7,915 comuni)</span></div>
+          <div class="stat-pill"><span class="val">13.03M</span><span class="lbl">Candidate preferences</span></div>
+          <div class="stat-pill"><span class="val">65 → 76</span><span class="lbl">Elected people → MEPs</span></div>
+          <div class="stat-pill"><span class="val">6 / 20</span><span class="lbl">Regions with 0 native MEPs</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-function normalize(value) {
-  return value.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().trim();
-}
+  <main class="page-main">
+    <!-- ==================== INTERACTIVE ITALY MAP WORKBENCH ==================== -->
+    <section class="workbench-card" aria-label="Interactive Italy election map">
+      <div class="view-bar">
+        <div class="view-pills" id="view-pills" role="tablist" aria-label="Map visualization views">
+          <button class="view-pill active" data-view="party" role="tab" aria-selected="true">
+            <span class="pill-num">1</span> Party Vote
+          </button>
+          <button class="view-pill" data-view="local" role="tab" aria-selected="false">
+            <span class="pill-num">2</span> Born Local?
+          </button>
+          <button class="view-pill" data-view="parliament" role="tab" aria-selected="false">
+            <span class="pill-num">3</span> Elected → Parliament
+          </button>
+          <button class="view-pill" data-view="towny" role="tab" aria-selected="false">
+            <span class="pill-num">4</span> Towny Candidates
+          </button>
+          <button class="view-pill" data-view="engagement" role="tab" aria-selected="false">
+            <span class="pill-num">5</span> Preferences &amp; Turnout
+          </button>
+        </div>
 
-function updateTownOptions() {
-  if (!towns.size) return;
-  const query = normalize(townQuery.value);
-  const priority = (name, province) => {
-    if (!query || name === query) return 0;
-    if (name.startsWith(query)) return 1;
-    if (name.includes(query)) return 2;
-    if ((name + " " + province).includes(query)) return 3;
-    return -1;
-  };
-  const matches = [...towns.entries()]
-    .filter(([,item]) => !region.value || item.region === region.value)
-    .map(([id,item]) => [id, item, priority(normalize(item.name), normalize(item.province))])
-    .filter(([, , rank]) => rank >= 0)
-    .sort((a,b) => a[2] - b[2]);
-  const selected = town.value;
-  town.replaceChildren(new Option("All municipalities in view",""));
-  for (const [id,item] of matches.slice(0,100)) town.add(new Option(item.name + " (" + item.province + ")",id));
-  if (Array.from(town.options).some(option => option.value === selected)) town.value = selected;
-  townMessage.textContent = matches.length > 100 ?
-    number.format(matches.length) + " matches. Showing the first 100. Refine your search to see fewer results." :
-    number.format(matches.length) + " matching municipalities.";
-  render();
-}
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="9" r="6"></circle>
+            <path d="M13.8 13.8L18 18" stroke-linecap="round"></path>
+          </svg>
+          <input id="global-search" class="search-input" type="search" autocomplete="off" placeholder="Search comune, region, or MEP…" aria-label="Search municipality, region, or MEP">
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search">×</button>
+          <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+      </div>
 
-function readCsvLine(line) {
-  return Array.from(line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^",]*))/g), match =>
-    match[1] === undefined ? match[2] : match[1].replace(/""/g,'"'));
-}
+      <div class="subcontrols-bar" id="subcontrols-bar">
+        <div class="sub-group" id="submode-slot"></div>
+        <div class="sub-group" id="granularity-slot">
+          <span class="sub-label">National layer</span>
+          <div class="seg-control" id="granularity-control">
+            <button class="seg-btn active" data-gran="regions">Regions (20)</button>
+            <button class="seg-btn" data-gran="provinces">Provinces (107)</button>
+            <button class="seg-btn" data-gran="colleges">Colleges (5)</button>
+          </div>
+        </div>
+      </div>
 
-load.addEventListener("click", async () => {
-  load.disabled = true;
-  townMessage.hidden = false;
-  townMessage.textContent = "Loading municipal results…";
-  try {
-    const response = await fetch(dataUrl);
-    if (!response.ok || !response.body) throw new Error("Data unavailable");
-    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
-    const csv = await new Response(stream).text();
-    const [header,...lines] = csv.trimEnd().split(/\r?\n/);
-    const columns = readCsvLine(header);
-    const keys = ["municipality_id","municipality_name","province","region","party_raw","votes"];
-    const offsets = keys.map(key => columns.indexOf(key));
-    if (offsets.includes(-1)) throw new Error("Unexpected data format");
-    const parsed = new Map();
-    for (const line of lines) {
-      const row = readCsvLine(line);
-      const [id,name,province,area,party,count] = offsets.map(index => row[index]);
-      if (!id || !party || !/^\d+$/.test(count)) continue;
-      if (!parsed.has(id)) parsed.set(id,{name,province,region:area,votes:Object.create(null)});
-      const votes = parsed.get(id).votes;
-      votes[party] = (votes[party] || 0) + Number(count);
-    }
-    if (!parsed.size) throw new Error("No municipal data");
-    for (const [id,item] of [...parsed.entries()].sort(([,a],[,b]) =>
-      a.name.localeCompare(b.name,"it") || a.province.localeCompare(b.province,"it"))) towns.set(id,item);
-    load.hidden = true;
-    townLabel.hidden = false;
-    updateTownOptions();
-    townQuery.focus();
-  } catch {
-    townMessage.textContent = "Municipal results are unavailable. Regional results are still available.";
-    load.disabled = false;
-  }
-});
-region.addEventListener("change", () => { town.value = ""; updateTownOptions(); render(); });
-townQuery.addEventListener("input", updateTownOptions);
-town.addEventListener("change", render);
-render();
-</script>
-</body></html>
+      <div class="workbench-grid">
+        <!-- Left: Interactive Map Stage -->
+        <div class="map-stage" id="map-stage">
+          <div class="map-overlay-top">
+            <nav class="breadcrumb-bar" id="map-breadcrumbs" aria-label="Map location breadcrumb">
+              <span class="crumb-current">Italy</span>
+            </nav>
+            <div class="map-actions">
+              <button id="btn-college-lines" class="map-btn" type="button" title="Toggle the 5 EU electoral college borders">College borders</button>
+              <button id="btn-back-italy" class="map-btn primary" type="button" hidden>← Back to Italy</button>
+            </div>
+          </div>
+
+          <div class="map-loader" id="map-loader" role="status">Loading municipalities…</div>
+
+          <div class="map-svg-container">
+            <svg id="italy-svg" viewBox="0 0 800 960" role="img" aria-label="Interactive map of Italy showing 2019 European election results">
+              <defs>
+                <pattern id="hatch-zero" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="#ebe9e1"></rect>
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#c5c2b6" stroke-width="1.6"></line>
+                </pattern>
+              </defs>
+              <g id="layer-base"></g>
+              <g id="layer-munis"></g>
+              <g id="layer-colleges-outline"></g>
+              <g id="layer-overlays"></g>
+              <g id="layer-labels"></g>
+            </svg>
+          </div>
+
+          <div class="map-footer-dock">
+            <div class="map-legend" id="map-legend" aria-live="polite"></div>
+            <div class="map-hint" id="map-hint">Click any region to zoom into its municipalities</div>
+          </div>
+        </div>
+
+        <!-- Right: Live Synchronized Inspector -->
+        <aside class="inspector-pane" id="inspector-pane" aria-live="polite">
+          <div class="insp-header">
+            <div class="insp-eyebrow">Loading dataset…</div>
+            <h2 class="insp-title">Italy</h2>
+            <p class="insp-subtitle">Preparing 2019 European election study data…</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE STUDY FINDINGS DECK ==================== -->
+    <section class="study-section" aria-labelledby="study-deck-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="study-deck-heading">Explore Every Finding from the Study</h2>
+          <p>Interactive charts reproducing all four research questions from the presentation—click MEPs, switch years, and compare party strategies.</p>
+        </div>
+      </div>
+
+      <div class="chapter-tabs" id="chapter-tabs" role="tablist">
+        <button class="chapter-tab active" data-chapter="leaders" role="tab" aria-selected="true">I. Leaders &amp; Seat Waivers</button>
+        <button class="chapter-tab" data-chapter="towny" role="tab" aria-selected="false">II. Towny Candidates &amp; Local Impact</button>
+        <button class="chapter-tab" data-chapter="representation" role="tab" aria-selected="false">III. Trends &amp; College Representation</button>
+        <button class="chapter-tab" data-chapter="why" role="tab" aria-selected="false">IV. Polarization, Search &amp; Conclusions</button>
+      </div>
+
+      <!-- Chapter I -->
+      <div class="study-panel active" id="chapter-leaders" role="tabpanel">
+        <div class="cards-2col">
+          <article class="viz-card full-span">
+            <div class="viz-card-head">
+              <div>
+                <h3>Before vs. After Seat Waivers: Who Actually Entered Parliament?</h3>
+                <p class="card-desc">Tile area is proportional to candidate preferences. Toggle between the <strong>65 people initially elected</strong> (7.50M preferences) and the <strong>76 MEPs who actually took seats</strong> (5.26M preferences) after Salvini (2.36M) and Meloni (490k) waived all 5 colleges. Click any candidate to locate their birthplace on the map.</p>
+              </div>
+              <div class="seg-control" id="treemap-mode">
+                <button class="seg-btn active" data-tm="elected">Initially Elected (65 people · 7.50M prefs)</button>
+                <button class="seg-btn" data-tm="seated">Actually Seated in Parliament (76 MEPs · 5.26M prefs)</button>
+              </div>
+            </div>
+            <div id="treemap-container" class="treemap-wrap"></div>
+            <div id="treemap-footnote" class="legend-note" style="margin-top:8px;"></div>
+          </article>
+
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>List Votes vs. Preferences &amp; Leader Concentration</h3>
+                <p class="card-desc">Comparison of total list votes, total candidate preferences, and the single #1 candidate's share across the 5 main parties (Slide 9).</p>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-party-stack"></div>
+          </article>
+
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Preference Inequality: Median vs. 50% Cumulative Threshold</h3>
+                <p class="card-desc">Candidates normalized against each party's top vote-getter (Slide 12). In Lega and SVP, a single leader alone crosses the 50% cumulative threshold (1.0).</p>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-inequality"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Chapter II -->
+      <div class="study-panel" id="chapter-towny" role="tabpanel">
+        <div class="cards-2col">
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Seats Contributed by Non-Elected Candidates</h3>
+                <p class="card-desc">Estimated seats per electoral college attributable to preferences cast for non-elected candidates (Slides 19–20). Values stay well below 1 seat in nearly every cell, showing towny candidates rarely sway seat totals.</p>
+              </div>
+              <div class="seg-control" id="seats-matrix-mode">
+                <button class="seg-btn active" data-sm="exclMepUpper">Excl. MEPs</button>
+                <button class="seg-btn" data-sm="rawUpper">All Non-Elected</button>
+                <button class="seg-btn" data-sm="exclMepLower">Lower Bound (÷3)</button>
+              </div>
+            </div>
+            <div id="seats-matrix-wrap"></div>
+          </article>
+
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Local Domination: Elected Candidates × 107 Provinces</h3>
+                <p class="card-desc">Share of a province's total preferences won by individual candidates (Slides 15–17). Notice Salvini's nationwide band vs. sharp local spikes like Dorfmann (Bolzano), Ciocca (Pavia), and De Meo (Latina).</p>
+              </div>
+              <div class="seg-control" id="dom-college-filter">
+                <button class="seg-btn active" data-dc="ALL">All 5 Colleges</button>
+                <button class="seg-btn" data-dc="1">I</button>
+                <button class="seg-btn" data-dc="2">II</button>
+                <button class="seg-btn" data-dc="3">III</button>
+                <button class="seg-btn" data-dc="4">IV</button>
+                <button class="seg-btn" data-dc="5">V</button>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-local-dom"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Chapter III -->
+      <div class="study-panel" id="chapter-representation" role="tabpanel">
+        <div class="cards-2col">
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>20 Years of Italian European Elections (1999–2019)</h3>
+                <p class="card-desc">Total list votes and candidate preferences have declined since 2004, while preferences going to native-college candidates spiked in 2014 (81%) before dropping back in 2019 (68%).</p>
+              </div>
+              <div class="seg-control" id="ts-college-filter">
+                <button class="seg-btn active" data-tc="ALL">Italy</button>
+                <button class="seg-btn" data-tc="1">NW</button>
+                <button class="seg-btn" data-tc="2">NE</button>
+                <button class="seg-btn" data-tc="3">Ctr</button>
+                <button class="seg-btn" data-tc="4">Sth</button>
+                <button class="seg-btn" data-tc="5">Isl</button>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-timeseries"></div>
+          </article>
+
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Native Representation by Party &amp; College</h3>
+                <p class="card-desc">Compare the share of <strong>preferences going to native-born candidates</strong> (Slide 26) vs. the share of <strong>party candidates native to the college</strong> (Slide 27) across 2019 and 2014.</p>
+              </div>
+              <div class="sub-group">
+                <div class="seg-control" id="native-metric-mode">
+                  <button class="seg-btn active" data-nm="pref">Preferences</button>
+                  <button class="seg-btn" data-nm="cand">Candidates</button>
+                </div>
+                <div class="seg-control" id="native-year-mode">
+                  <button class="seg-btn active" data-ny="2019">2019</button>
+                  <button class="seg-btn" data-ny="2014">2014</button>
+                </div>
+              </div>
+            </div>
+            <div id="native-matrix-wrap"></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Chapter IV -->
+      <div class="study-panel" id="chapter-why" role="tabpanel">
+        <div class="cards-2col">
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Margin Between Top 2 Parties vs. Municipality Size</h3>
+                <p class="card-desc">Reproduces Slide 7 across the 5 colleges: northern municipalities show large Lega leads across town sizes, while southern &amp; island races are tighter and more fragmented.</p>
+              </div>
+              <div class="seg-control" id="scatter-college-filter">
+                <button class="seg-btn active" data-sc="ALL">All</button>
+                <button class="seg-btn" data-sc="1">I</button>
+                <button class="seg-btn" data-sc="2">II</button>
+                <button class="seg-btn" data-sc="3">III</button>
+                <button class="seg-btn" data-sc="4">IV</button>
+                <button class="seg-btn" data-sc="5">V</button>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-scatter"></div>
+          </article>
+
+          <article class="viz-card">
+            <div class="viz-card-head">
+              <div>
+                <h3>Search Interest: Party Programs vs. Leader Personas</h3>
+                <p class="card-desc">Google Trends search interest around election day, May 17–31, 2019 (digitized from Slide 33). Solid lines track party programs; dashed lines track leader searches (notice Meloni exceeding FdI's program).</p>
+              </div>
+            </div>
+            <div class="chart-box" id="chart-gtrends"></div>
+          </article>
+        </div>
+
+        <div class="conclusions-grid" aria-label="Study conclusions">
+          <div class="conclusion-card">
+            <div class="conclusion-num">Conclusion I · Party Leaders</div>
+            <h4>Leaders lift minor candidates into Parliament</h4>
+            <p>By concentrating huge shares of preferences (Salvini 58.6% of Lega; Meloni 40.5% of FdI) and then waiving seats, national leaders secure European Parliament seats for lower-vote candidates—especially in right-wing lists.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conclusion-num">Conclusion II · Towny Candidates</div>
+            <h4>Local filler candidates rarely swing seat counts</h4>
+            <p>Even where non-elected preferences are highest (Sardinia 66.1% non-elected / 81.8% non-MEP; Valle d'Aosta 67.3%), votes split across many candidates and seldom contribute a full seat per college.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conclusion-num">Conclusion III · Representation</div>
+            <h4>Regional representation erodes—especially in the South</h4>
+            <p>Multi-college candidacies let parties win votes without fielding locally elected MEPs: 76 seated MEPs entered Parliament backed by 5.26M preferences out of 27.65M voters, and 6 of 20 regions had zero native-born MEPs.</p>
+          </div>
+          <div class="conclusion-card">
+            <div class="conclusion-num">Conclusion IV · Why It Happens</div>
+            <h4>Voter attention gravitates toward party personas</h4>
+            <p>Pre-election search data indicates that for leader-centric parties, voters frequently look up the leader directly rather than the party program—creating an incentive to place secretaries at the top of every college ballot.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Study authors:</strong> Lorenzo Marinelli, Alessandro Romania &amp; Giovanni Santantonio ·
+      <a href="https://github.com/yGifoom/Italian-EU-election-analysis">Source code &amp; notebooks on GitHub</a>
+    </div>
+    <div>
+      <strong>Primary datasets:</strong> Italian Ministry of the Interior (<a href="https://elezionistorico.interno.gov.it/">Eligendo Open Data</a>, European Elections 26 May 2019, 7,915 municipalities &amp; 1999–2019 historical series) and ISTAT (<a href="https://www.istat.it/">Limiti01012019_g</a> administrative boundaries, harmonized for early-2019 municipal mergers).
+    </div>
+  </footer>
+
+  <div id="map-tooltip" class="map-tooltip" role="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
