@@ -68,7 +68,6 @@ function render() {
   const results = document.querySelector("#results");
   rows.replaceChildren();
   results.replaceChildren();
-  const top = lists[0]?.[1] || 1;
   for (const [i,[name,count]] of lists.entries()) {
     const share = percent.format(total ? count/total : 0);
     const row = results.insertRow();
@@ -83,7 +82,7 @@ function render() {
     rail.setAttribute("aria-hidden","true");
     const bar = document.createElement("div");
     bar.className = "bar";
-    bar.style.width = (100*count/top) + "%";
+    bar.style.width = (total ? 100*count/total : 0) + "%";
     rail.append(bar);
     const value = document.createElement("span");
     value.className = "share";
@@ -100,15 +99,24 @@ function normalize(value) {
 function updateTownOptions() {
   if (!towns.size) return;
   const query = normalize(townQuery.value);
-  const matches = [...towns.entries()].filter(([,item]) =>
-    (!region.value || item.region === region.value) &&
-    (!query || normalize(item.name + " " + item.province).includes(query)));
+  const priority = (name, province) => {
+    if (!query || name === query) return 0;
+    if (name.startsWith(query)) return 1;
+    if (name.includes(query)) return 2;
+    if ((name + " " + province).includes(query)) return 3;
+    return -1;
+  };
+  const matches = [...towns.entries()]
+    .filter(([,item]) => !region.value || item.region === region.value)
+    .map(([id,item]) => [id, item, priority(normalize(item.name), normalize(item.province))])
+    .filter(([, , rank]) => rank >= 0)
+    .sort((a,b) => a[2] - b[2]);
   const selected = town.value;
   town.replaceChildren(new Option("All municipalities in view",""));
   for (const [id,item] of matches.slice(0,100)) town.add(new Option(item.name + " (" + item.province + ")",id));
   if (Array.from(town.options).some(option => option.value === selected)) town.value = selected;
   townMessage.textContent = matches.length > 100 ?
-    number.format(matches.length) + " matches. Type to narrow the first 100." :
+    number.format(matches.length) + " matches. Showing the first 100. Refine your search to see fewer results." :
     number.format(matches.length) + " matching municipalities.";
   render();
 }
