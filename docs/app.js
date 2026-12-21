@@ -2845,6 +2845,17 @@
   // Boot
   // =========================================================================
   async function init() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      if (sp.get("embed") === "1" || sp.get("embed") === "true") {
+        document.body.classList.add("embed-mode");
+      }
+      if (sp.get("study") === "0") {
+        document.querySelector(".study-section")?.setAttribute("hidden", "");
+      }
+    } catch {
+      // ignore
+    }
     applyStaticTranslations();
     try {
       await loadSummary();

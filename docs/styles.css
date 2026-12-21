@@ -52,6 +52,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.embed-mode {
+  background: transparent;
+}
+
+body.embed-mode .site-header,
+body.embed-mode .site-footer {
+  display: none;
+}
+
+body.embed-mode .page-main {
+  padding: 0;
+  max-width: none;
+}
+
+body.embed-mode .workbench-card {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+body.embed-mode .study-section {
+  padding: 0 4px 16px;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -541,11 +564,11 @@ button, input, select {
 /* ---------------- Two-Column Map + Inspector Grid ---------------- */
 .workbench-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(350px, 1fr);
+  grid-template-columns: minmax(0, 1.38fr) minmax(330px, 1fr);
   min-height: 640px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 860px) {
   .workbench-grid {
     grid-template-columns: 1fr;
   }
@@ -563,7 +586,7 @@ button, input, select {
   user-select: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 860px) {
   .map-stage {
     border-right: none;
     border-bottom: 1px solid var(--border);
@@ -970,7 +993,7 @@ button, input, select {
   gap: 16px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 860px) {
   .inspector-pane {
     max-height: none;
   }
